@@ -1,4 +1,4 @@
-    // — [SPRINT 01 — BASE: Express e ES Modules — mantido da primeira aula] —
+// — [SPRINT 01 — BASE: Express e ES Modules — mantido da primeira aula] —
 import express from "express";
 
 const app = express();
@@ -55,6 +55,26 @@ app.get("/mensagens-then", (req, res) => {
       res.status(500).json({ erro: "Falha ao consultar mensagens." });
     });
 });
+
+app.get("/mensagens-async", async (req, res) => {
+  try {
+    const dados = await consultarMensagens();
+    res.json(dados);
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: "Falha ao consultar mensagens." });
+  }
+});
+
+app.get("/mensagens-catch-erro", (req, res) => {
+  consultarMensagens(true)
+    .then(dados => res.json(dados))
+    .catch(erro => {
+      console.error("Erro tratado no .catch:", erro.message);
+      res.status(500).json({ erro: "Falha simulada na consulta." });
+    });
+});
+
 app.get("/mensagens-erro", async (req, res) => {
   try { res.json(await consultarMensagens(true)); }
   catch (erro) {
@@ -67,4 +87,4 @@ app.get("/mensagens-erro", async (req, res) => {
 // — [SPRINT 01 — SERVIDOR: iniciado na porta 3000; mantido ao longo das aulas] —
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor em http://localhost:${PORT}`);
-});
+}); 
